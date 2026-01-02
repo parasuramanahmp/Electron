@@ -26,6 +26,10 @@ const api = {
 
 }
 
+const env = {
+  API_END_POINT: process.env.REACT_APP_API_END_POINT,
+}
+
 // Use `contextBridge` APIs to expose Electron APIs to
 // renderer only if context isolation is enabled, otherwise
 // just add to the DOM global.
@@ -33,10 +37,12 @@ if (process.contextIsolated) {
   try {
     contextBridge.exposeInMainWorld('electron', electronAPI)
     contextBridge.exposeInMainWorld('api', api) // these API only available only window object
+    contextBridge.exposeInMainWorld('env', env)
   } catch (error) {
     console.error(error)
   }
 } else {
   window.electron = electronAPI
   window.api = api
+  window.env = env
 }

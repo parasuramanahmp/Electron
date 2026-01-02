@@ -2,6 +2,8 @@ import { app, shell, BrowserWindow, ipcMain } from 'electron'
 import { join } from 'path'
 import { is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
+import dotenv from 'dotenv';
+dotenv.config();
 
 function createWindow() {
   // Create the browser window.

@@ -1,9 +1,14 @@
-import Versions from './components/Versions'
-import electronLogo from './assets/electron.svg'
-import { useEffect } from 'react'
+
+import Users from './pages/users'
+import 'antd/dist/reset.css';
 
 function App() {
 
+
+
+
+  //implemented the basic event trigger , event subscription and one time event subscription pattern
+  /*
   useEffect(() => {
     async function loadName() {
       const name = await window.api.getAppName();
@@ -16,20 +21,23 @@ function App() {
     window.api.sayHello("Hello From Renderer")
   }
 
-  const unsubscribe = window.api.onProgressUpdate((data) => {
+  window.api.onProgressUpdate((data) => {
     console.log('Progress:', data.percent);
   });
 
-  console.log(unsubscribe)
 
-  const runOnce = window.api.onceAppReady((data) => {
+   window.api.onceAppReady((data) => {
     console.log('App status:', data.status);
   });
+  */
 
-  console.log(runOnce)
   return (
     <>
-      <img alt="logo" className="logo" src={electronLogo} />
+      <div>
+        <h1 style={{ textAlign: 'center' }}>User Management</h1>
+        <Users />
+      </div>
+      {/* <img alt="logo" className="logo" src={electronLogo} />
       <div className="creator">Powered by electron-vite</div>
       <div className="text">
         Build an Electron app with <span className="react">React</span>
@@ -51,7 +59,7 @@ function App() {
         </div>
 
       </div>
-      <Versions></Versions>
+      <Versions></Versions> */}
     </>
   )
 }
